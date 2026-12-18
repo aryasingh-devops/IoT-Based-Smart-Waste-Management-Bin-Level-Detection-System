@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <meta name="description" content="A live-style smart waste monitoring dashboard for connected bins, collection alerts, and fill-level trends.">
+    <title>Binwise — Smart waste monitoring</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Binwise home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M7 10.5h18l-1.6 15H8.6L7 10.5Z" fill="currentColor"/><path d="M5 8h22M12 8V5.5h8V8m-8 6v7m8-7v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span>binwise<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="nav-list">
+          <a class="nav-item active" href="#overview" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/></svg>
+            Overview
+          </a>
+          <a class="nav-item" href="#bins">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3m-6 4v5m6-5v5"/></svg>
+            Bin locations <span class="nav-count" id="nav-bin-count">8</span>
+          </a>
+          <a class="nav-item" href="#activity">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2m5-3a8 8 0 1 1-2.34-5.66L20 8"/><path d="M20 4v4h-4"/></svg>
+            Activity
+          </a>
+          <a class="nav-item" href="#analytics">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M8 16v-4m5 4V8m5 8v-6"/></svg>
+            Analytics
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <div class="help-icon" aria-hidden="true">?</div>
+            <div><strong>Need a hand?</strong><span>Check the quick guide</span></div>
+            <span class="help-arrow" aria-hidden="true">↗</span>
+          </div>
+          <button class="profile-button" type="button" aria-label="Signed in as Alex Morgan">
+            <span class="avatar">AM</span>
+            <span class="profile-copy"><strong>Alex Morgan</strong><span>Workspace admin</span></span>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+          <div class="topbar-actions">
+            <div class="live-indicator"><span class="live-dot"></span><span id="connection-label">Demo data live</span></div>
+            <button class="icon-button notification-button" type="button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg>
+              <span class="notification-dot"></span>
+            </button>
+            <button class="date-button" id="date-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+              <span id="current-date">Today</span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow"><span id="heading-date"></span> <span class="heading-sparkle" aria-hidden="true">✳</span></p>
+            <h1>Good morning, Alex <span aria-hidden="true">☀️</span></h1>
+            <p class="heading-subtitle">Here’s what’s happening across your waste network today.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button button-secondary" id="refresh-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 9a6.5 6.5 0 0 1 10.6-2L20 12M4 12l3.3 5a6.5 6.5 0 0 0 10.6-2"/></svg>
+              Refresh data
+            </button>
+            <button class="button button-primary" id="simulate-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>
+              <span>Simulate readings</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="metrics-grid" aria-label="Network summary">
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">Total bins</span><span class="metric-icon icon-green" aria-hidden="true">▤</span></div>
+            <div class="metric-value" id="metric-total">08 <span class="metric-unit">bins</span></div>
+            <div class="metric-foot"><span class="trend positive">↗ 2 new</span><span>this month</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">Average fill level</span><span class="metric-icon icon-blue" aria-hidden="true">◉</span></div>
+            <div class="metric-value" id="metric-average">42<span class="metric-unit">%</span></div>
+            <div class="metric-foot"><span class="trend positive">↓ 8%</span><span>vs. last week</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">Need collection</span><span class="metric-icon icon-orange" aria-hidden="true">♧</span></div>
+            <div class="metric-value" id="metric-collection">02 <span class="metric-unit">bins</span></div>
+            <div class="metric-foot"><span class="trend warning">Action needed</span><span>above 80% full</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">Network uptime</span><span class="metric-icon icon-purple" aria-hidden="true">⌁</span></div>
+            <div class="metric-value">98.6<span class="metric-unit">%</span></div>
+            <div class="metric-foot"><span class="trend positive">↗ 0.4%</span><span>this week</span></div>
+          </article>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel map-panel" id="bins">
+            <div class="panel-heading">
+              <div><h2>Bin locations</h2><p>Live fill levels across your workspace</p></div>
+              <button class="text-button" type="button" id="view-map-button">View map <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="map-canvas" aria-label="Illustrated map of bin locations">
+              <svg class="map-art" viewBox="0 0 700 310" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Neighborhood map with roads, green spaces and bin markers">
+                <rect width="700" height="310" fill="#eef2eb"/>
+                <path d="M0 56h700M0 166h700M0 270h700M105 0v310M267 0v310M465 0v310M620 0v310" stroke="#fff" stroke-width="18"/>
+                <path d="M0 56h700M0 166h700M0 270h700M105 0v310M267 0v310M465 0v310M620 0v310" stroke="#dfe5dc" stroke-width="1.4" stroke-dasharray="4 5"/>
+                <path d="M119 69h134v83H119zM281 69h171v83H281zM479 69h129v83H479zM119 180h134v78H119zM281 180h171v78H281zM479 180h129v78H479z" fill="#f8f9f6" stroke="#e4e9e1"/>
+                <path d="M12 85h78v57H12zM523 12h80v31h-80zM490 198h81v46h-81zM130 197h89v44h-89z" fill="#dcebd8"/>
+                <path d="M34 111c12-12 24-12 35 0m-34 10c13-13 25-13 37 0M540 217c13-13 25-13 37 0" fill="none" stroke="#bdcfb6" stroke-width="2"/>
+                <text x="146" y="112" class="map-label">NORTH CAMPUS</text><text x="317" y="112" class="map-label">CENTRAL WALK</text><text x="500" y="112" class="map-label">EAST QUAD</text>
+                <text x="155" y="224" class="map-label">LIBRARY</text><text x="330" y="224" class="map-label">STUDENT CENTER</text><text x="506" y="224" class="map-label">GARDEN</text>
+              </svg>
+              <button class="map-marker marker-1" type="button" data-bin-id="BIN-001"><span class="marker-pin pin-green"><span>01</span></span></button>
+              <button class="map-marker marker-2" type="button" data-bin-id="BIN-002"><span class="marker-pin pin-amber"><span>02</span></span></button>
+              <button class="map-marker marker-3" type="button" data-bin-id="BIN-003"><span class="marker-pin pin-green"><span>03</span></span></button>
+              <button class="map-marker marker-4" type="button" data-bin-id="BIN-004"><span class="marker-pin pin-green"><span>04</span></span></button>
+              <button class="map-marker marker-5" type="button" data-bin-id="BIN-005"><span class="marker-pin pin-red"><span>05</span></span></button>
+              <button class="map-marker marker-6" type="button" data-bin-id="BIN-006"><span class="marker-pin pin-green"><span>06</span></span></button>
+              <button class="map-marker marker-7" type="button" data-bin-id="BIN-007"><span class="marker-pin pin-amber"><span>07</span></span></button>
+              <button class="map-marker marker-8" type="button" data-bin-id="BIN-008"><span class="marker-pin pin-green"><span>08</span></span></button>
+              <div class="map-zoom" aria-hidden="true"><span>+</span><span>−</span></div>
+              <div class="map-legend"><span><i class="legend-dot green"></i>Healthy</span><span><i class="legend-dot amber"></i>Attention</span><span><i class="legend-dot red"></i>Full</span></div>
+            </div>
+          </section>
+
+          <section class="panel alerts-panel" id="activity">
+            <div class="panel-heading">
+              <div><h2>Needs attention <span class="alert-count" id="alert-count">2</span></h2><p>Bins ready for collection</p></div>
+              <button class="more-button" type="button" aria-label="More alert options">···</button>
+            </div>
+            <div class="alert-list" id="alert-list" aria-live="polite"></div>
+            <button class="all-alerts-button" type="button" id="all-alerts-button">View all alerts <span aria-hidden="true">→</span></button>
+          </section>
+
+          <section class="panel chart-panel" id="analytics">
+            <div class="panel-heading">
+              <div><h2>Waste collected</h2><p>Waste collection trends over time</p></div>
+              <label class="select-wrap"><span class="visually-hidden">Chart period</span><select id="chart-period"><option value="week">This week</option><option value="month">This month</option></select></label>
+            </div>
+            <div class="chart-summary"><strong id="chart-total">1,284 <span>kg</span></strong><span class="chart-change">↗ 12.8% <span>vs. last week</span></span></div>
+            <div class="chart" role="img" aria-label="Bar chart showing collected waste over the last seven days">
+              <div class="chart-y-labels"><span>400</span><span>300</span><span>200</span><span>100</span><span>0</span></div>
+              <div class="chart-plot">
+                <div class="chart-grid-lines"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="bars" id="chart-bars"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel bins-panel">
+            <div class="panel-heading bins-heading">
+              <div><h2>All bins <span class="subtle-count" id="table-count">8</span></h2><p>Monitor and manage your connected bins</p></div>
+              <div class="table-actions">
+                <label class="search-box">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+                  <input id="bin-search" type="search" placeholder="Search bins..." aria-label="Search bins">
+                </label>
+                <label class="filter-wrap"><span class="visually-hidden">Filter by bin status</span><select id="status-filter"><option value="all">All status</option><option value="healthy">Healthy</option><option value="attention">Attention</option><option value="full">Needs collection</option><option value="offline">Offline</option></select></label>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>BIN NAME</th><th>LOCATION</th><th>FILL LEVEL</th><th>STATUS</th><th>LAST UPDATE</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+                <tbody id="bin-table-body"></tbody>
+              </table>
+            </div>
+            <div class="table-footer"><span id="table-pagination">Showing 1–8 of 8 bins</span><div class="pagination"><button type="button" disabled aria-label="Previous page">‹</button><button type="button" class="page-current" aria-label="Page 1">1</button><button type="button" disabled aria-label="Next page">›</button></div></div>
+          </section>
+        </div>
+        <footer class="footer"><span>© 2024 Binwise. Making every pickup count.</span><span><i class="footer-status"></i> All systems operational</span></footer>
+      </main>
+      <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </body>
+</html>
